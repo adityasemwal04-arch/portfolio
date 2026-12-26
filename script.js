@@ -33,11 +33,11 @@ function initTypewriter() {
   if (!typewriterElem) return;
 
   const roles = [
-    'Aspiring Java Developer',
-    'Spring Boot Backend Engineer',
-    'Distributed Systems Enthusiast',
-    'REST API Architect',
-    'Software Engineering Intern Candidate'
+    'Software Engineer',
+    'Java & Spring Boot Developer',
+    'Node.js Backend Engineer',
+    'Distributed Systems Builder',
+    'REST API & Cloud Architect'
   ];
 
   let roleIndex = 0;

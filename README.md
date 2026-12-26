@@ -52,11 +52,13 @@ You can host this website completely free under your own GitHub account (`https:
 
 - **Hero & Identity:** Interactive typewriter title, status badges, social pills, quick actions.
 - **Featured Projects:**
-  - **E-Commerce Backend API:** Spring Boot, Spring Security, JWT, JPA, Kafka, MySQL, Docker Compose *(In Active Development)*.
+  - **Distributed API Rate Limiter & Reverse Proxy:** Node.js, Express, Redis (Lua), Docker Compose, GitHub Actions. ([GitHub Repo](https://github.com/adityasemwal04-arch/Distributed-API-Rate-Limiter-Reverse-Proxy))
+  - **IncidentFlow – AI Incident Triage & Webhook Monitoring Platform:** Node.js, Express, PostgreSQL, React, Gemini API, Docker, GitHub Actions. ([GitHub Repo](https://github.com/adityasemwal04-arch/incident-flow))
+  - **E-Commerce Backend API:** Java, Spring Boot, Spring Security, JWT, MySQL, Kafka, Docker, GitHub Actions CI. ([GitHub Repo](https://github.com/adityasemwal04-arch/ecommerce-backend))
   - **Sential AI (Smart Helmet Accident Detection):** Modular Java architecture, OOP, GPS SOS alerting, JUnit 5. ([GitHub Repo](https://github.com/adityasemwal04-arch/Sential-AI))
   - **VidSnapAi (AI Video Generator):** Python, Flask, ElevenLabs API, FFmpeg pipelines. ([GitHub Repo](https://github.com/adityasemwal04-arch/VidSnapAi))
-- **Skills Matrix:** Categorized cards for Languages, Frameworks, Databases, Tools, and Core CS Fundamentals.
-- **Simulations & Certifications:** Interactive timeline covering JPMorgan Chase, Wells Fargo, and Oracle.
+- **Skills Matrix:** Categorized cards for Languages, Frameworks & Backend, Databases & Messaging, Tools & DevOps, and Core Concepts.
+- **Experience & Certifications:** Work experience at **Aasaan ERP** plus certifications from **Google Cloud**, **HackerRank**, and **Oracle**.
 - **Education:** Structured academic history (B.Tech IT, Senior Secondary, Secondary).
 - **Direct Connect:** One-click copy for email & phone with interactive feedback toasts + dynamic email client launcher.
 - **Dark/Light Mode:** Built-in theme switcher with localStorage persistence.
