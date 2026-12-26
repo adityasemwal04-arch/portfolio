@@ -58,7 +58,7 @@ You can host this website completely free under your own GitHub account (`https:
   - **Sential AI (Smart Helmet Accident Detection):** Modular Java architecture, OOP, GPS SOS alerting, JUnit 5. ([GitHub Repo](https://github.com/adityasemwal04-arch/Sential-AI))
   - **VidSnapAi (AI Video Generator):** Python, Flask, ElevenLabs API, FFmpeg pipelines. ([GitHub Repo](https://github.com/adityasemwal04-arch/VidSnapAi))
 - **Skills Matrix:** Categorized cards for Languages, Frameworks & Backend, Databases & Messaging, Tools & DevOps, and Core Concepts.
-- **Experience & Certifications:** Work experience at **Aasaan ERP** plus certifications from **Google Cloud**, **HackerRank**, and **Oracle**.
+- **Experience & Certifications:** Work experience as a **Software Trainee** at **Aasaan Services Solutions Pvt. Ltd. (Aasaan ERP)** plus certifications from **Google Cloud**, **Postman Academy**, **HackerRank**, and **Oracle**.
 - **Education:** Structured academic history (B.Tech IT, Senior Secondary, Secondary).
 - **Direct Connect:** One-click copy for email & phone with interactive feedback toasts + dynamic email client launcher.
 - **Dark/Light Mode:** Built-in theme switcher with localStorage persistence.
