@@ -90,8 +90,8 @@ function initThemeToggle() {
   const themeToggle = document.getElementById('themeToggle');
   if (!themeToggle) return;
 
-  // Retrieve saved theme or prefer dark
-  const savedTheme = localStorage.getItem('aditya_portfolio_theme') || 'dark';
+  // Retrieve saved theme or default to comfortable warm light mode
+  const savedTheme = localStorage.getItem('aditya_portfolio_theme_v2') || 'light';
   document.documentElement.setAttribute('data-theme', savedTheme);
 
   themeToggle.addEventListener('click', () => {
@@ -99,7 +99,7 @@ function initThemeToggle() {
     const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
     
     document.documentElement.setAttribute('data-theme', newTheme);
-    localStorage.setItem('aditya_portfolio_theme', newTheme);
+    localStorage.setItem('aditya_portfolio_theme_v2', newTheme);
   });
 }
 
