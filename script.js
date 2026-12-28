@@ -23,6 +23,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 7. Initialize Contact Form
   initContactForm();
+
+  // 8. Interactive Polish (Progress Bar, Card Spotlight, Scroll Reveal, Counters, Mini-Lab)
+  initScrollProgress();
+  initCardSpotlight();
+  initScrollReveal();
+  initStatCounters();
+  initVibeGuardMiniLab();
 });
 
 /* --------------------------------------------------------------------------
@@ -224,5 +231,142 @@ function initContactForm() {
 
     const mailtoUrl = `mailto:${recipient}?subject=${emailSubject}&body=${emailBody}`;
     window.location.href = mailtoUrl;
+  });
+}
+
+/* --------------------------------------------------------------------------
+   8. Top Scroll Progress Bar
+   -------------------------------------------------------------------------- */
+function initScrollProgress() {
+  const bar = document.getElementById('scrollProgress');
+  if (!bar) return;
+
+  const update = () => {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - doc.clientHeight;
+    const pct = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+    bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+}
+
+/* --------------------------------------------------------------------------
+   9. Cursor-Tracking Spotlight Glow on Cards
+   -------------------------------------------------------------------------- */
+function initCardSpotlight() {
+  document.querySelectorAll('.glass-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    });
+  });
+}
+
+/* --------------------------------------------------------------------------
+   10. Scroll-Reveal Animations
+   -------------------------------------------------------------------------- */
+function initScrollReveal() {
+  const items = document.querySelectorAll('.project-card, .skill-card, .timeline-item, .education-card, .mini-lab');
+  if (!('IntersectionObserver' in window)) return;
+
+  items.forEach(el => el.classList.add('reveal'));
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  items.forEach(el => observer.observe(el));
+}
+
+/* --------------------------------------------------------------------------
+   11. Animated Stat Counters
+   -------------------------------------------------------------------------- */
+function initStatCounters() {
+  const counters = document.querySelectorAll('.stat-number[data-count]');
+  if (!counters.length || !('IntersectionObserver' in window)) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = Number(el.getAttribute('data-count')) || 0;
+      let current = 0;
+      const step = Math.max(1, Math.ceil(target / 18));
+      const timer = setInterval(() => {
+        current = Math.min(target, current + step);
+        el.textContent = String(current);
+        if (current >= target) clearInterval(timer);
+      }, 45);
+      observer.unobserve(el);
+    });
+  }, { threshold: 0.4 });
+
+  counters.forEach(el => observer.observe(el));
+}
+
+/* --------------------------------------------------------------------------
+   12. Interactive Client-Side VibeGuard Mini-Scan Preview
+   -------------------------------------------------------------------------- */
+function initVibeGuardMiniLab() {
+  const input = document.getElementById('miniCode');
+  const scanBtn = document.getElementById('miniScanBtn');
+  const resetBtn = document.getElementById('miniResetBtn');
+  const output = document.getElementById('miniOutput');
+  if (!input || !scanBtn || !resetBtn || !output) return;
+
+  const rules = [
+    { sev: 'CRITICAL', pts: 25, label: 'Supabase service_role key exposed to browser', re: /\b(NEXT_PUBLIC|VITE|REACT_APP)_[A-Z0-9_]*SERVICE_ROLE/ },
+    { sev: 'CRITICAL', pts: 25, label: 'Hardcoded API secret key pattern', re: /\b(sk-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{20,}|ghp_[A-Za-z0-9]{20,})\b/ },
+    { sev: 'HIGH', pts: 15, label: 'SQL template string interpolation risk', re: /`[^`]*\b(SELECT|INSERT|UPDATE|DELETE)\b[^`]*\$\{/i },
+    { sev: 'HIGH', pts: 12, label: 'Wildcard / open CORS configuration', re: /cors\(\s*\)|Access-Control-Allow-Origin['"]?\s*[:=,]\s*['"]\*['"]/ },
+    { sev: 'HIGH', pts: 12, label: 'Potential XSS sink (innerHTML / dangerouslySetInnerHTML)', re: /(dangerouslySetInnerHTML|\.innerHTML\s*=)/ }, // vibeguard-ignore
+  ];
+
+  function clearEl(el) {
+    while (el.firstChild) el.removeChild(el.firstChild);
+  }
+
+  function runScan() {
+    const text = input.value || '';
+    const hits = rules.filter(r => r.re.test(text));
+    const penalty = hits.reduce((sum, h) => sum + h.pts, 0);
+    const score = Math.max(0, 100 - penalty);
+    const cls = score < 60 ? 'mini-score-bad' : (score < 85 ? 'mini-score-mid' : 'mini-score-good');
+
+    clearEl(output);
+    const header = document.createElement('div');
+    const scoreSpan = document.createElement('span');
+    scoreSpan.className = cls;
+    scoreSpan.textContent = `Score: ${score} / 100`;
+    header.appendChild(scoreSpan);
+    header.appendChild(document.createTextNode(`  (${hits.length} finding${hits.length === 1 ? '' : 's'})`));
+    output.appendChild(header);
+
+    if (!hits.length) {
+      const ok = document.createElement('div');
+      ok.className = 'mini-hit';
+      ok.textContent = 'Clean baseline! No risky patterns detected in this snippet.';
+      output.appendChild(ok);
+      return;
+    }
+
+    hits.forEach(h => {
+      const row = document.createElement('div');
+      row.className = 'mini-hit';
+      row.textContent = `[${h.sev}] ${h.label}`;
+      output.appendChild(row);
+    });
+  }
+
+  scanBtn.addEventListener('click', runScan);
+  resetBtn.addEventListener('click', () => {
+    input.value = 'import express from "express";\nconst app = express();\napp.use(rateLimit());\napp.get("/health", (req, res) => res.json({ ok: true }));';
+    runScan();
   });
 }

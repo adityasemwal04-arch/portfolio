@@ -16,6 +16,9 @@
 </head>
 <body>
 
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
   <!-- Background Gradients -->
   <div class="bg-glow bg-glow-1"></div>
   <div class="bg-glow bg-glow-2"></div>
@@ -129,15 +132,15 @@
 
           <div class="about-stats">
             <div class="stat-box">
-              <span class="stat-number">5</span>
+              <span class="stat-number" data-count="7">7</span>
               <span class="stat-label">Featured Projects</span>
             </div>
             <div class="stat-box">
-              <span class="stat-number">1</span>
-              <span class="stat-label">Production Role (Aasaan ERP)</span>
+              <span class="stat-number" data-count="2">2</span>
+              <span class="stat-label">Live Open-Source Tools (Security &amp; AI Infra)</span>
             </div>
             <div class="stat-box">
-              <span class="stat-number">4</span>
+              <span class="stat-number" data-count="4">4</span>
               <span class="stat-label">Certifications (GCP, Postman, HackerRank, Oracle)</span>
             </div>
           </div>
@@ -245,12 +248,104 @@
         <!-- Filter Controls -->
         <div class="filter-controls">
           <button class="filter-btn active" data-filter="all">All Projects</button>
-          <button class="filter-btn" data-filter="node">Node.js & Distributed</button>
-          <button class="filter-btn" data-filter="java">Java & Spring Boot</button>
-          <button class="filter-btn" data-filter="ai">Python & AI</button>
+          <button class="filter-btn" data-filter="security">Security &amp; AI Infra</button>
+          <button class="filter-btn" data-filter="node">Node.js &amp; Distributed</button>
+          <button class="filter-btn" data-filter="java">Java &amp; Spring Boot</button>
+          <button class="filter-btn" data-filter="ai">Python &amp; AI</button>
         </div>
 
         <div class="projects-grid">
+          <!-- Featured Tool 1: VibeGuard -->
+          <div class="project-card glass-card featured-card" data-category="security">
+            <div class="project-card-top">
+              <div class="project-type-tag">
+                <i data-lucide="shield-check"></i>
+                <span>DevSecOps Tool</span>
+              </div>
+              <span class="live-pill"><span class="badge-dot"></span> LIVE</span>
+            </div>
+
+            <h3 class="project-title">VibeGuard &ndash; Pre-Launch Security Auditor</h3>
+
+            <p class="project-desc">
+              Zero-dependency security scanner (web UI, CLI &amp; GitHub Action PR gate) that audits AI-coded apps and outputs copy-paste fix prompts for Cursor, Lovable &amp; Claude.
+            </p>
+
+            <ul class="project-bullets">
+              <li>
+                <i data-lucide="arrow-right"></i>
+                <span>Detects leaked API keys, exposed <strong>Supabase <code>service_role</code></strong> vars, hardcoded JWT secrets, <code>alg: "none"</code>, wildcard CORS, SQL interpolation, <code>eval()</code>, and XSS sinks.</span>
+              </li>
+              <li>
+                <i data-lucide="arrow-right"></i>
+                <span>Handles <strong>140MB+ GitHub repos</strong> cleanly via Git Trees API code-only fetching, SSRF allowlist, non-root Docker on Render, and instant Telegram scan alerts.</span>
+              </li>
+            </ul>
+
+            <div class="project-tech-stack">
+              <span class="tech-pill">Node.js</span>
+              <span class="tech-pill">Docker</span>
+              <span class="tech-pill">GitHub Actions</span>
+              <span class="tech-pill">Render</span>
+              <span class="tech-pill">Security</span>
+            </div>
+
+            <div class="project-links">
+              <a href="https://vibeguard-h02a.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                <i data-lucide="external-link"></i>
+                <span>Live Demo</span>
+              </a>
+              <a href="https://github.com/adityasemwal04-arch/vibeguard" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                <i data-lucide="github"></i>
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Featured Tool 2: AI Spend & Fallback Firewall -->
+          <div class="project-card glass-card featured-card" data-category="security">
+            <div class="project-card-top">
+              <div class="project-type-tag">
+                <i data-lucide="flame"></i>
+                <span>AI Infrastructure</span>
+              </div>
+              <span class="project-date">Dec 2026</span>
+            </div>
+
+            <h3 class="project-title">AI Spend &amp; Fallback Firewall</h3>
+
+            <p class="project-desc">
+              Drop-in LLM API proxy stopping runaway AI bills with per-tenant daily USD caps, automatic cheap-model downgrade at 80%, and hard blocking at 100%.
+            </p>
+
+            <ul class="project-bullets">
+              <li>
+                <i data-lucide="arrow-right"></i>
+                <span>Atomic <strong>Redis Lua</strong> budget guard tracking spend in <strong>integer micro-dollars</strong> (zero float drift or race conditions across replicas) with in-memory fallback.</span>
+              </li>
+              <li>
+                <i data-lucide="arrow-right"></i>
+                <span>Smart fallback routing (<code>gpt-4o</code> &rarr; <code>gpt-4o-mini</code>), OpenAI/Gemini REST adapters, deduped Telegram burn-rate alerts, and live simulator dashboard.</span>
+              </li>
+            </ul>
+
+            <div class="project-tech-stack">
+              <span class="tech-pill">Node.js</span>
+              <span class="tech-pill">Redis (Lua)</span>
+              <span class="tech-pill">OpenAI / Gemini</span>
+              <span class="tech-pill">Docker</span>
+              <span class="tech-pill">Telegram API</span>
+            </div>
+
+            <div class="project-links">
+              <a href="https://github.com/adityasemwal04-arch/ai-spend-firewall" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                <i data-lucide="github"></i>
+                <span>View GitHub Repository</span>
+              </a>
+              <span class="project-status-pill">100/100 CI</span>
+            </div>
+          </div>
+
           <!-- Project 1: Distributed API Rate Limiter & Reverse Proxy -->
           <div class="project-card glass-card" data-category="node">
             <div class="project-card-top">
@@ -481,6 +576,38 @@
                 <span>View GitHub Repository</span>
               </a>
             </div>
+          </div>
+        </div>
+
+        <!-- Interactive VibeGuard Mini-Playground -->
+        <div class="mini-lab glass-card">
+          <div class="mini-lab-header">
+            <div>
+              <span class="section-tag">Interactive Demo</span>
+              <h3>Try VibeGuard Right Here</h3>
+              <p>Test a quick client-side security check on any JS snippet, or open the full scanner for GitHub repos.</p>
+            </div>
+            <a href="https://vibeguard-h02a.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              <i data-lucide="external-link"></i>
+              <span>Open Full App</span>
+            </a>
+          </div>
+          <div class="mini-lab-body">
+            <textarea id="miniCode" class="form-input mini-textarea" rows="5">import express from "express";
+const app = express();
+app.use(cors());
+const q = `SELECT * FROM users WHERE id = ${req.query.id}`;
+const s = process.env.NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY;</textarea>
+            <div class="mini-lab-actions">
+              <button type="button" id="miniScanBtn" class="btn btn-primary btn-sm">
+                <i data-lucide="shield-check"></i>
+                <span>Run Quick Check</span>
+              </button>
+              <button type="button" id="miniResetBtn" class="btn btn-secondary btn-sm">
+                <span>Load Clean Example</span>
+              </button>
+            </div>
+            <div id="miniOutput" class="mini-output">Click "Run Quick Check" to preview how VibeGuard flags risks.</div>
           </div>
         </div>
       </div>
